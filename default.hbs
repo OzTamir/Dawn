@@ -105,6 +105,14 @@
     crossorigin="anonymous">
 </script>
 <script src='{{asset "built/main.min.js"}}'></script>
+<script src='{{asset "js/lib/prism.js"}}'></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof Prism !== 'undefined') {
+        Prism.highlightAll();
+    }
+});
+</script>
 
 {{ghost_foot}}
 

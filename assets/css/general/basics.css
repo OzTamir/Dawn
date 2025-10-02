@@ -57,3 +57,41 @@ h6 {
   font-weight: 800;
   color: var(--darker-gray-color);
 }
+
+:not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.2rem 0.4rem !important;
+  background-color: var(--lighter-gray-color) !important;
+  border-radius: 3px !important;
+  color: var(--darker-gray-color) !important;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+pre {
+  background-color: var(--lighter-gray-color);
+  padding: 1rem;
+  border-radius: 5px;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+pre code {
+  padding: 0;
+  background-color: transparent !important;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+}
+
+/* Minimal overrides for Nord theme integration */
+pre code[class*="language-"] {
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}

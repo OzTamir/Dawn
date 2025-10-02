@@ -23,13 +23,14 @@
 
 .feed-title {
   margin: 0 0 0.8rem 0;
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--text-color);
   border-bottom: 2px solid var(--text-color);
   display: inline-block;
   padding-bottom: 0.3rem;
+  font-family: "IBM Plex Mono", monospace;
 }
 
 .feed-description {
