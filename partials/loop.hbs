@@ -1,25 +1,17 @@
 <article class="feed {{visibility}} {{post_class}}">
 
-    <div class="feed-calendar">
-        <div class="feed-calendar-day">
-            {{date published_at format="DD"}}
-        </div>
-        <div class="feed-calendar-month">
-            {{date published_at format="MMM"}}
-        </div>
-    </div>
-
+  <div class="feed-content">
     <h2 class="feed-title">{{title}}</h2>
-
-    <div class="feed-right">
-        {{> "icons/star"}}
-        <div class="feed-length">
-            {{reading_time}}
-        </div>
+    <div class="feed-description">
+      {{excerpt}}
     </div>
+  </div>
 
-    {{> "icons/chevron-right"}}
+  <div class="feed-metadata">
+    <div class="feed-date">{{date published_at format="MMM D, YYYY"}}</div>
+    <div class="feed-reading-time">{{reading_time}}</div>
+  </div>
 
-    <a class="u-permalink" href="{{url}}" aria-label="{{title}}"></a>
+  <a class="u-permalink" href="{{url}}" aria-label="{{title}}"></a>
 
 </article>
