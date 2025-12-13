@@ -30,7 +30,6 @@
                         </a>
                     </div>
                     <button class="gh-search gh-icon-btn" aria-label="Search this site" data-ghost-search>{{> "icons/search"}}</button>
-                    <button class="gh-burger" aria-label="Toggle menu"></button>
                 </div>
 
                 <nav class="gh-head-menu">
@@ -68,34 +67,25 @@
     {{/is}}
 
     {{#is "home"}}
-        {{> "cover"}}
+        <div class="home-content">
+            {{> "cover"}}
 
-        {{#if @custom.show_featured_posts}}
-            {{> "featured-posts"}}
-        {{/if}}
+            {{#if @custom.show_featured_posts}}
+                {{> "featured-posts"}}
+            {{/if}}
+
+            {{{block "post_feed"}}}
+        </div>
     {{/is}}
 
     {{^is "home"}}
     <div class="site-content">
         {{{body}}}
     </div>
+    {{{block "post_feed"}}}
     {{/is}}
 
-    {{{block "post_feed"}}}
-
-    <footer class="gh-foot{{#unless @site.secondary_navigation}} no-menu{{/unless}} gh-outer">
-        <div class="gh-foot-inner gh-inner">
-            {{#if @site.secondary_navigation}}
-                <nav class="gh-foot-menu">
-                    {{navigation type="secondary"}}
-                </nav>
-            {{/if}}
-            <div class="gh-foot-bottom">
-                <div class="gh-copyright"> Made by <a href="https://oztamir.com">Oz</a> </div>
-                <button class="gh-theme-toggle gh-icon-btn" aria-label="Toggle theme" id="theme-toggle">{{> "icons/sun"}}</button>
-            </div>
-        </div>
-    </footer>
+    {{> "footer"}}
 
 </div>
 
@@ -121,8 +111,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const html = document.documentElement;
     
     // Get icons from partials (read from initial render, then cache)
-    // Sun icon is rendered initially (dark mode is default), moon icon we'll get from the partial structure
-    const sunIcon = themeToggle ? themeToggle.innerHTML : '';
+    const themeIcon = themeToggle ? themeToggle.querySelector('.gh-theme-icon') : null;
+    const sunIcon = themeIcon ? themeIcon.innerHTML : '';
     const moonIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';
     
     // Get initial theme from HTML class or default to dark
@@ -144,18 +134,29 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Set theme
     function setTheme(theme) {
+        const themeText = document.getElementById('theme-text');
         html.classList.remove('theme-dark', 'theme-light');
         if (theme === 'dark') {
             html.classList.add('theme-dark');
+            if (themeIcon) {
+                themeIcon.innerHTML = sunIcon;
+            }
             if (themeToggle) {
-                themeToggle.innerHTML = sunIcon;
                 themeToggle.setAttribute('aria-label', 'Switch to light mode');
+            }
+            if (themeText) {
+                themeText.textContent = 'Dark Mode';
             }
         } else {
             html.classList.add('theme-light');
+            if (themeIcon) {
+                themeIcon.innerHTML = moonIcon;
+            }
             if (themeToggle) {
-                themeToggle.innerHTML = moonIcon;
                 themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+            }
+            if (themeText) {
+                themeText.textContent = 'Light Mode';
             }
         }
         localStorage.setItem('theme', theme);

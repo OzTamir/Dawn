@@ -59,4 +59,8 @@
     background-color: var(--instagram-color);
 }
 
+.share-link-rss {
+    background-color: var(--rss-color);
+}
+
 
