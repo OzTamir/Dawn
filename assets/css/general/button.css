@@ -17,8 +17,10 @@
 }
 
 .button:hover {
-    border-color: var(--mid-gray-color);
+    border-color: var(--brand-color);
+    color: var(--brand-color);
     opacity: 1;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .button .icon-loading {

@@ -90,6 +90,10 @@
                     {{navigation type="secondary"}}
                 </nav>
             {{/if}}
+            <div class="gh-foot-bottom">
+                <div class="gh-copyright"> Made by <a href="https://oztamir.com">Oz</a> </div>
+                <button class="gh-theme-toggle gh-icon-btn" aria-label="Toggle theme" id="theme-toggle">{{> "icons/moon"}}</button>
+            </div>
         </div>
     </footer>
 
@@ -111,6 +115,70 @@ document.addEventListener('DOMContentLoaded', function() {
     if (typeof Prism !== 'undefined') {
         Prism.highlightAll();
     }
+    
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    const html = document.documentElement;
+    
+    // Get icons from partials (read from initial render, then cache)
+    // Moon icon is rendered initially, sun icon we'll get from the partial structure
+    const moonIcon = themeToggle ? themeToggle.innerHTML : '';
+    const sunIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+    
+    // Get initial theme from HTML class or system preference
+    function getInitialTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            return savedTheme;
+        }
+        // Check if theme-dark or theme-light class is set (from Ghost settings)
+        if (html.classList.contains('theme-dark')) {
+            return 'dark';
+        }
+        if (html.classList.contains('theme-light')) {
+            return 'light';
+        }
+        // Fall back to system preference
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    
+    // Set theme
+    function setTheme(theme) {
+        html.classList.remove('theme-dark', 'theme-light');
+        if (theme === 'dark') {
+            html.classList.add('theme-dark');
+            if (themeToggle) {
+                themeToggle.innerHTML = sunIcon;
+                themeToggle.setAttribute('aria-label', 'Switch to light mode');
+            }
+        } else {
+            html.classList.add('theme-light');
+            if (themeToggle) {
+                themeToggle.innerHTML = moonIcon;
+                themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+            }
+        }
+        localStorage.setItem('theme', theme);
+    }
+    
+    // Initialize theme
+    const currentTheme = getInitialTheme();
+    setTheme(currentTheme);
+    
+    // Toggle theme on button click
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function() {
+            const newTheme = html.classList.contains('theme-dark') ? 'light' : 'dark';
+            setTheme(newTheme);
+        });
+    }
+    
+    // Listen for system theme changes (only if no manual preference is set)
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+        if (!localStorage.getItem('theme')) {
+            setTheme(e.matches ? 'dark' : 'light');
+        }
+    });
 });
 </script>
 

@@ -1,14 +1,22 @@
 :root {
-  --brand-color: var(--ghost-accent-color, #ff572f);
-  --primary-text-color: #333;
-  --secondary-text-color: #999;
-  --white-color: #fff;
-  --lighter-gray-color: #f6f6f6;
-  --light-gray-color: #e6e6e6;
-  --mid-gray-color: #ccc;
-  --dark-gray-color: #444;
+  /* Accent color - Yellow (darker for light mode readability) */
+  --brand-color: var(--ghost-accent-color, #997700);
+  --accent-color: #997700;
+  --accent-color-hover: #8b6914;
+  --accent-color-light: #fff4b3;
+
+  /* Light mode colors */
+  --primary-text-color: #1a1a1a;
+  --secondary-text-color: #666;
+  --white-color: #ffffff;
+  --lighter-gray-color: #f8f8f8;
+  --light-gray-color: #e8e8e8;
+  --mid-gray-color: #b3b3b3;
+  --dark-gray-color: #4d4d4d;
   --darker-gray-color: #1a1a1a;
-  --black-color: #000;
+  --black-color: #000000;
+
+  /* Status colors */
   --green-color: #28a745;
   --orange-color: #ffc107;
   --red-color: #dc3545;
@@ -46,6 +54,11 @@ body {
 
 a {
   color: var(--darker-gray-color);
+  transition: color 0.2s var(--animation-base);
+}
+
+a:hover {
+  color: var(--brand-color);
 }
 
 h1,
