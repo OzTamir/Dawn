@@ -1,13 +1,10 @@
 {{!< default}}
 
-<main class="site-main">
-
+{{#contentFor "post_feed"}}
     <div class="post-feed gh-feed gh-canvas">
         {{#foreach posts}}
             {{> "loop"}}
         {{/foreach}}
     </div>
-
     {{pagination}}
-
-</main>
+{{/contentFor}}

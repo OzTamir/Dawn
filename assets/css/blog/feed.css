@@ -65,7 +65,89 @@
   margin-top: 0.2rem;
 }
 
+/* Post feed container styling for larger screens */
+.post-feed.gh-feed.gh-canvas {
+  /* Override Ghost's grid system variables */
+  --gap: 120px; /* Outer margins */
+  --content-width: 720px; /* Main content width */
+  --container-width: 1200px; /* Total container width */
+
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 4rem 0 4rem;
+}
+
+.post-feed .feed-title {
+  font-size: 1.8rem;
+}
+
+.post-feed .feed-description {
+  font-size: 1.1rem;
+}
+
+.post-feed .feed-metadata {
+  font-size: 1rem;
+}
+
+@media (min-width: 1200px) {
+  .post-feed.gh-feed.gh-canvas {
+    /* Override grid variables for larger screens */
+    --gap: 120px;
+    --content-width: 900px; /* Wider content on large screens */
+    --container-width: 1400px;
+
+    max-width: 1400px;
+    padding: 6rem 6rem 0 6rem;
+  }
+
+  .post-feed .feed-title {
+    font-size: 2.2rem;
+  }
+
+  .post-feed .feed-description {
+    font-size: 1.3rem;
+  }
+
+  .post-feed .feed-metadata {
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .post-feed.gh-feed.gh-canvas {
+    /* Override grid variables for extra large screens */
+    --gap: 120px;
+    --content-width: 1000px; /* Even wider content */
+    --container-width: 1600px;
+
+    max-width: 1600px;
+    padding: 6rem 8rem 0 8rem;
+  }
+
+  .post-feed .feed-title {
+    font-size: 2.6rem;
+  }
+
+  .post-feed .feed-description {
+    font-size: 1.5rem;
+  }
+
+  .post-feed .feed-metadata {
+    font-size: 1.2rem;
+  }
+}
+
 @media (max-width: 768px) {
+  .post-feed.gh-feed.gh-canvas {
+    /* Simplify grid for mobile - use full width */
+    --gap: 2rem;
+    --content-width: 100%;
+    --container-width: 100%;
+
+    max-width: 100%;
+    padding: 3rem 2rem 0 2rem;
+  }
+
   .feed {
     display: flex;
     flex-direction: column;
